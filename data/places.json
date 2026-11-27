@@ -1,0 +1,33 @@
+{
+  "note": "Approximate area centroids for quick search. Anything not listed falls back to OpenStreetMap Nominatim.",
+  "places": [
+    {"en": "Tahrir Square", "ar": "ميدان التحرير", "aliases": "tahrir,downtown,وسط البلد", "lat": 30.0444, "lng": 31.2357, "category": "landmark"},
+    {"en": "Downtown Cairo", "ar": "وسط البلد", "aliases": "wust el balad,downtown,talaat harb", "lat": 30.0480, "lng": 31.2400, "category": "area"},
+    {"en": "Ramses Square", "ar": "ميدان رمسيس", "aliases": "ramses,ramsis,محطة مصر,cairo railway station", "lat": 30.0626, "lng": 31.2466, "category": "hub"},
+    {"en": "Egyptian Museum", "ar": "المتحف المصري", "aliases": "museum,tahrir museum", "lat": 30.0478, "lng": 31.2336, "category": "landmark"},
+    {"en": "Khan El-Khalili", "ar": "خان الخليلي", "aliases": "khan el khalili,hussein,الحسين", "lat": 30.0477, "lng": 31.2623, "category": "landmark"},
+    {"en": "Al-Azhar Mosque", "ar": "الجامع الأزهر", "aliases": "azhar,الأزهر", "lat": 30.0457, "lng": 31.2627, "category": "landmark"},
+    {"en": "Cairo Citadel", "ar": "قلعة صلاح الدين", "aliases": "citadel,القلعة", "lat": 30.0287, "lng": 31.2599, "category": "landmark"},
+    {"en": "Coptic Cairo", "ar": "مصر القديمة", "aliases": "hanging church,old cairo,الكنيسة المعلقة", "lat": 30.0053, "lng": 31.2302, "category": "landmark"},
+    {"en": "Zamalek", "ar": "الزمالك", "aliases": "zamalek", "lat": 30.0609, "lng": 31.2197, "category": "area"},
+    {"en": "Cairo Tower", "ar": "برج القاهرة", "aliases": "cairo tower", "lat": 30.0459, "lng": 31.2243, "category": "landmark"},
+    {"en": "Dokki", "ar": "الدقي", "aliases": "dokki,doqqi", "lat": 30.0382, "lng": 31.2120, "category": "area"},
+    {"en": "Mohandessin", "ar": "المهندسين", "aliases": "mohandeseen,gameat el dowal,جامعة الدول", "lat": 30.0510, "lng": 31.2000, "category": "area"},
+    {"en": "Cairo University", "ar": "جامعة القاهرة", "aliases": "cairo uni", "lat": 30.0260, "lng": 31.2010, "category": "landmark"},
+    {"en": "Giza Square", "ar": "ميدان الجيزة", "aliases": "giza", "lat": 30.0108, "lng": 31.2073, "category": "hub"},
+    {"en": "Giza Pyramids", "ar": "أهرامات الجيزة", "aliases": "pyramids,haram,الهرم,الأهرامات", "lat": 29.9792, "lng": 31.1342, "category": "landmark"},
+    {"en": "Shubra", "ar": "شبرا", "aliases": "shoubra", "lat": 30.0800, "lng": 31.2450, "category": "area"},
+    {"en": "Abbassia", "ar": "العباسية", "aliases": "abbasiya,abbassia", "lat": 30.0700, "lng": 31.2815, "category": "area"},
+    {"en": "Ain Shams University", "ar": "جامعة عين شمس", "aliases": "ain shams uni", "lat": 30.0770, "lng": 31.2840, "category": "landmark"},
+    {"en": "Heliopolis (Korba)", "ar": "مصر الجديدة (الكوربة)", "aliases": "heliopolis,korba,مصر الجديدة", "lat": 30.0911, "lng": 31.3220, "category": "area"},
+    {"en": "Nasr City (Abbas El-Akkad)", "ar": "مدينة نصر (عباس العقاد)", "aliases": "nasr city,abbas el akkad,مدينة نصر", "lat": 30.0590, "lng": 31.3380, "category": "area"},
+    {"en": "City Stars", "ar": "سيتي ستارز", "aliases": "citystars", "lat": 30.0730, "lng": 31.3460, "category": "landmark"},
+    {"en": "Cairo Festival City", "ar": "كايرو فستيفال سيتي", "aliases": "cfc,festival city", "lat": 30.0293, "lng": 31.4089, "category": "landmark"},
+    {"en": "New Cairo – Fifth Settlement (90th St.)", "ar": "القاهرة الجديدة – التجمع الخامس (شارع التسعين)", "aliases": "new cairo,tagamoa,fifth settlement,5th settlement,التجمع,التجمع الخامس,القاهرة الجديدة,90th", "lat": 30.0216, "lng": 31.4797, "category": "area"},
+    {"en": "American University in Cairo (New Cairo)", "ar": "الجامعة الأمريكية بالقاهرة (القاهرة الجديدة)", "aliases": "auc", "lat": 30.0193, "lng": 31.4996, "category": "landmark"},
+    {"en": "El-Rehab City", "ar": "مدينة الرحاب", "aliases": "rehab,الرحاب", "lat": 30.0596, "lng": 31.4917, "category": "area"},
+    {"en": "Maadi", "ar": "المعادي", "aliases": "maadi,road 9", "lat": 29.9602, "lng": 31.2569, "category": "area"},
+    {"en": "Helwan", "ar": "حلوان", "aliases": "helwan", "lat": 29.8489, "lng": 31.3342, "category": "area"},
+    {"en": "Adly Mansour Transport Hub", "ar": "محطة عدلي منصور", "aliases": "adly mansour,el salam", "lat": 30.1470, "lng": 31.4214, "category": "hub"}
+  ]
+}

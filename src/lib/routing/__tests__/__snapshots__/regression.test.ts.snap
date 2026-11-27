@@ -1,0 +1,465 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`planner results on the real network > Giza Square → Pyramids 1`] = `
+[
+  {
+    "arrive": 650,
+    "badges": [
+      "recommended",
+      "fastest",
+      "fewestTransfers",
+    ],
+    "fareComplete": false,
+    "id": "TFC23-jZkmaAxA5oIPfa38GBCb4-1:TFC23-2184>TFC23-384",
+    "totalFare": 0,
+    "totalMinutes": 50,
+    "transfers": 0,
+    "walkMeters": 1703,
+    "warning": null,
+  },
+  {
+    "arrive": 651,
+    "badges": [],
+    "fareComplete": false,
+    "id": "MM M21:TFC23-2164>TFC23-384",
+    "totalFare": 0,
+    "totalMinutes": 51,
+    "transfers": 0,
+    "walkMeters": 1877,
+    "warning": null,
+  },
+  {
+    "arrive": 655,
+    "badges": [
+      "cheapest",
+    ],
+    "fareComplete": true,
+    "id": "1022:TFC23-399>TFC23-1817",
+    "totalFare": 13,
+    "totalMinutes": 55,
+    "transfers": 0,
+    "walkMeters": 2109,
+    "warning": null,
+  },
+  {
+    "arrive": 655,
+    "badges": [
+      "leastWalking",
+    ],
+    "fareComplete": false,
+    "id": "TFC23-jZkmaAxA5oIPfa38GBCb4-1:TFC23-2184>TFC23-818,TFC23-P_O_14_GZ005-1:TFC23-818>TFC23-1824",
+    "totalFare": 0,
+    "totalMinutes": 55,
+    "transfers": 1,
+    "walkMeters": 1385,
+    "warning": null,
+  },
+]
+`;
+
+exports[`planner results on the real network > Maadi → Heliopolis 1`] = `
+[
+  {
+    "arrive": 666,
+    "badges": [
+      "recommended",
+      "fastest",
+      "cheapest",
+    ],
+    "fareComplete": true,
+    "id": "M1:Q10275942>Q10275821,M3:Q10275821>Q106678983",
+    "totalFare": 15,
+    "totalMinutes": 66,
+    "transfers": 1,
+    "walkMeters": 691,
+    "warning": null,
+  },
+  {
+    "arrive": 670,
+    "badges": [
+      "leastWalking",
+    ],
+    "fareComplete": true,
+    "id": "M1:Q10275942>Q10276204,1083:TFC23-153>TFC23-133",
+    "totalFare": 25,
+    "totalMinutes": 70,
+    "transfers": 1,
+    "walkMeters": 447,
+    "warning": null,
+  },
+  {
+    "arrive": 681,
+    "badges": [
+      "fewestTransfers",
+    ],
+    "fareComplete": true,
+    "id": "M1:Q10275942>Q10276140",
+    "totalFare": 15,
+    "totalMinutes": 81,
+    "transfers": 0,
+    "walkMeters": 2473,
+    "warning": null,
+  },
+  {
+    "arrive": 682,
+    "badges": [],
+    "fareComplete": false,
+    "id": "TFC23-YiqckBVvySeTMxSuhIb93-0:TFC23-1603>TFC23-155,45:TFC23-155>TFC23-2468,TFC23-2nunj7L0d16GI8GHhNASo-1:TFC23-2468>TFC23-2847",
+    "totalFare": 19,
+    "totalMinutes": 82,
+    "transfers": 2,
+    "walkMeters": 1182,
+    "warning": null,
+  },
+]
+`;
+
+exports[`planner results on the real network > Nasr City → Justice City 1`] = `
+[
+  {
+    "arrive": 705,
+    "badges": [
+      "recommended",
+      "fastest",
+      "leastWalking",
+    ],
+    "fareComplete": true,
+    "id": "304:TFC23-1247>TFC23-295,MR:MR-12206833925>MR-9887149546",
+    "totalFare": 99,
+    "totalMinutes": 105,
+    "transfers": 1,
+    "walkMeters": 241,
+    "warning": null,
+  },
+  {
+    "arrive": 710,
+    "badges": [],
+    "fareComplete": true,
+    "id": "67:TFC23-1247>TFC23-292,MR:MR-12206826987>MR-9887149546",
+    "totalFare": 93,
+    "totalMinutes": 110,
+    "transfers": 1,
+    "walkMeters": 303,
+    "warning": null,
+  },
+  {
+    "arrive": 718,
+    "badges": [
+      "cheapest",
+      "fewestTransfers",
+    ],
+    "fareComplete": true,
+    "id": "MR:MR-12206848818>MR-9887149546",
+    "totalFare": 80,
+    "totalMinutes": 118,
+    "transfers": 0,
+    "walkMeters": 1895,
+    "warning": null,
+  },
+]
+`;
+
+exports[`planner results on the real network > New Cairo → Tahrir 1`] = `
+[
+  {
+    "arrive": 565,
+    "badges": [
+      "recommended",
+      "fastest",
+    ],
+    "fareComplete": false,
+    "id": "MM M5:TFC23-813>TFC23-225,M1:Q10275821>Q10276116",
+    "totalFare": 10,
+    "totalMinutes": 85,
+    "transfers": 1,
+    "walkMeters": 901,
+    "warning": null,
+  },
+  {
+    "arrive": 566,
+    "badges": [
+      "leastWalking",
+    ],
+    "fareComplete": true,
+    "id": "1062:TFC23-813>TFC23-687,M1:Q10275997>Q10276116",
+    "totalFare": 23,
+    "totalMinutes": 86,
+    "transfers": 1,
+    "walkMeters": 856,
+    "warning": null,
+  },
+  {
+    "arrive": 566,
+    "badges": [],
+    "fareComplete": false,
+    "id": "MM M5:TFC23-813>TFC23-2472,M2:Q10275997>Q10276116",
+    "totalFare": 10,
+    "totalMinutes": 86,
+    "transfers": 1,
+    "walkMeters": 886,
+    "warning": null,
+  },
+  {
+    "arrive": 570,
+    "badges": [
+      "cheapest",
+      "fewestTransfers",
+    ],
+    "fareComplete": true,
+    "id": "1062:TFC23-813>TFC23-227",
+    "totalFare": 13,
+    "totalMinutes": 90,
+    "transfers": 0,
+    "walkMeters": 1614,
+    "warning": null,
+  },
+]
+`;
+
+exports[`planner results on the real network > Obour → Dokki 1`] = `
+[
+  {
+    "arrive": 1031,
+    "badges": [
+      "recommended",
+      "fewestTransfers",
+    ],
+    "fareComplete": false,
+    "id": "TFC23-kchlu_YSoCWiXIfcmzM2n-1:TFC23-1322>TFC23-795,M3:Q106678973>Q10275582,M2:Q10275582>Q10275690",
+    "totalFare": 15,
+    "totalMinutes": 131,
+    "transfers": 2,
+    "walkMeters": 2333,
+    "warning": null,
+  },
+  {
+    "arrive": 1024,
+    "badges": [],
+    "fareComplete": false,
+    "id": "TFC23-kchlu_YSoCWiXIfcmzM2n-1:TFC23-1322>TFC23-795,TFC23-2nunj7L0d16GI8GHhNASo-0:TFC23-1469>TFC23-1631,M3:Q18379756>Q10275582,M2:Q10275582>Q10275690",
+    "totalFare": 10,
+    "totalMinutes": 124,
+    "transfers": 3,
+    "walkMeters": 2484,
+    "warning": null,
+  },
+  {
+    "arrive": 1026,
+    "badges": [],
+    "fareComplete": false,
+    "id": "TFC23-kchlu_YSoCWiXIfcmzM2n-1:TFC23-1322>TFC23-795,TFC23-P_O_14_CA015-1:TFC23-795>TFC23-1631,M3:Q18379756>Q10275582,M2:Q10275582>Q10275690",
+    "totalFare": 10,
+    "totalMinutes": 126,
+    "transfers": 3,
+    "walkMeters": 2216,
+    "warning": null,
+  },
+  {
+    "arrive": 1022,
+    "badges": [
+      "fastest",
+    ],
+    "fareComplete": false,
+    "id": "TFC23-kchlu_YSoCWiXIfcmzM2n-1:TFC23-1322>TFC23-430,TFC23-4E_NzHWE6SBBt9WiSwera-1:TFC23-2821>TFC23-464,TFC23-2nunj7L0d16GI8GHhNASo-0:TFC23-464>TFC23-1631,M3:Q18379756>Q10275582,M2:Q10275582>Q10275690",
+    "totalFare": 10,
+    "totalMinutes": 122,
+    "transfers": 4,
+    "walkMeters": 2251,
+    "warning": null,
+  },
+  {
+    "arrive": 1025,
+    "badges": [],
+    "fareComplete": false,
+    "id": "TFC23-P_O_14_IC066-0:TFC23-1322>TFC23-430,TFC23-4E_NzHWE6SBBt9WiSwera-1:TFC23-2821>TFC23-464,TFC23-2nunj7L0d16GI8GHhNASo-0:TFC23-464>TFC23-1631,M3:Q18379756>Q10275582,M2:Q10275582>Q10275690",
+    "totalFare": 10,
+    "totalMinutes": 125,
+    "transfers": 4,
+    "walkMeters": 2251,
+    "warning": null,
+  },
+  {
+    "arrive": 1051,
+    "badges": [
+      "leastWalking",
+    ],
+    "fareComplete": false,
+    "id": "1083:TFC23-1171>TFC23-403,TFC23-LneRsrKsi5-xujQOkQX66-1:TFC23-1383>TFC23-210,M2:Q10275910>Q10275690",
+    "totalFare": 23,
+    "totalMinutes": 151,
+    "transfers": 2,
+    "walkMeters": 1380,
+    "warning": null,
+  },
+]
+`;
+
+exports[`planner results on the real network > Rehab → Cairo University 1`] = `
+[
+  {
+    "arrive": 1297,
+    "badges": [
+      "recommended",
+      "fastest",
+    ],
+    "fareComplete": false,
+    "id": "8:TFC23-2838>TFC23-3019,TFC23-zXpyM9xY7G9LBl-J7BFVC-0:TFC23-3019>TFC23-367,M2:Q10275997>Q10276203",
+    "totalFare": 29,
+    "totalMinutes": 97,
+    "transfers": 2,
+    "walkMeters": 1132,
+    "warning": null,
+  },
+  {
+    "arrive": 1302,
+    "badges": [],
+    "fareComplete": false,
+    "id": "505:TFC23-2838>TFC23-597,TFC23-vUkl6qQJBMrkeq2TumXP0-0:TFC23-598>TFC23-647,TFC23-jZkmaAxA5oIPfa38GBCb4-0:TFC23-2760>TFC23-2201,M2:Q10276120>Q10276203",
+    "totalFare": 23,
+    "totalMinutes": 102,
+    "transfers": 3,
+    "walkMeters": 1203,
+    "warning": null,
+  },
+  {
+    "arrive": 1305,
+    "badges": [
+      "leastWalking",
+    ],
+    "fareComplete": false,
+    "id": "8:TFC23-2838>TFC23-3019,TFC23-zXpyM9xY7G9LBl-J7BFVC-0:TFC23-3019>TFC23-367,TFC23-WcBUjkdX_6SJfXXGp00S--0:TFC23-367>TFC23-225,M3:Q10275821>Q10276203",
+    "totalFare": 29,
+    "totalMinutes": 105,
+    "transfers": 3,
+    "walkMeters": 1035,
+    "warning": null,
+  },
+  {
+    "arrive": 1341,
+    "badges": [
+      "cheapest",
+      "fewestTransfers",
+    ],
+    "fareComplete": true,
+    "id": "50:TFC23-2838>TFC23-2683",
+    "totalFare": 19,
+    "totalMinutes": 141,
+    "transfers": 0,
+    "walkMeters": 1097,
+    "warning": null,
+  },
+]
+`;
+
+exports[`planner results on the real network > Sheikh Zayed → Abbassia 1`] = `
+[
+  {
+    "arrive": 519,
+    "badges": [
+      "recommended",
+    ],
+    "fareComplete": false,
+    "id": "TFC23-P_O_14_IC074-1:TFC23-238>TFC23-623,M3:Q106678993>Q18161422",
+    "totalFare": 12,
+    "totalMinutes": 69,
+    "transfers": 1,
+    "walkMeters": 116,
+    "warning": null,
+  },
+  {
+    "arrive": 518,
+    "badges": [],
+    "fareComplete": false,
+    "id": "TFC23-P_O_14_IC082-0:TFC23-238>TFC23-147,M3:Q106678986>Q18161422",
+    "totalFare": 10,
+    "totalMinutes": 68,
+    "transfers": 1,
+    "walkMeters": 303,
+    "warning": null,
+  },
+  {
+    "arrive": 515,
+    "badges": [
+      "leastWalking",
+    ],
+    "fareComplete": false,
+    "id": "TFC23-P_O_14_IC083-0:TFC23-238>TFC23-242,MM M10:TFC23-242>TFC23-146,M3:Q10275821>Q18161422",
+    "totalFare": 10,
+    "totalMinutes": 65,
+    "transfers": 2,
+    "walkMeters": 110,
+    "warning": null,
+  },
+  {
+    "arrive": 514,
+    "badges": [
+      "fastest",
+    ],
+    "fareComplete": false,
+    "id": "TFC23-P_O_14_IC083-0:TFC23-238>TFC23-242,TFC23-P_O_14_IC082-0:TFC23-242>TFC23-147,M3:Q106678986>Q18161422",
+    "totalFare": 10,
+    "totalMinutes": 64,
+    "transfers": 2,
+    "walkMeters": 303,
+    "warning": null,
+  },
+  {
+    "arrive": 536,
+    "badges": [
+      "cheapest",
+      "fewestTransfers",
+    ],
+    "fareComplete": true,
+    "id": "370:TFC23-238>TFC23-144",
+    "totalFare": 13,
+    "totalMinutes": 86,
+    "transfers": 0,
+    "walkMeters": 666,
+    "warning": null,
+  },
+]
+`;
+
+exports[`planner results on the real network > Shubra → Helwan 1`] = `
+[
+  {
+    "arrive": 1093,
+    "badges": [
+      "recommended",
+      "fastest",
+      "cheapest",
+      "fewestTransfers",
+      "leastWalking",
+    ],
+    "fareComplete": true,
+    "id": "M2:Q10276098>Q10275997,M1:Q10275997>Q10275853",
+    "totalFare": 15,
+    "totalMinutes": 73,
+    "transfers": 1,
+    "walkMeters": 94,
+    "warning": null,
+  },
+  {
+    "arrive": 1104,
+    "badges": [],
+    "fareComplete": true,
+    "id": "11:TFC23-715>TFC23-2762,M1:Q10275997>Q10275853",
+    "totalFare": 34,
+    "totalMinutes": 84,
+    "transfers": 1,
+    "walkMeters": 261,
+    "warning": null,
+  },
+  {
+    "arrive": 1108,
+    "badges": [],
+    "fareComplete": false,
+    "id": "M2:Q10276098>Q10276116,1024:TFC23-684>TFC23-791,TFC23-OZAAPeChjNCYfhRh0ytYa-0:TFC23-791>TFC23-2481,TFC23-P_O_14_CA133-0:TFC23-670>TFC23-1903",
+    "totalFare": 23,
+    "totalMinutes": 88,
+    "transfers": 3,
+    "walkMeters": 205,
+    "warning": null,
+  },
+]
+`;
