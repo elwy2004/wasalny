@@ -22,6 +22,6 @@ export const POST = handle(async (req: Request) => {
     "INSERT INTO users (email, name, password_hash, locale) VALUES (?, ?, ?, ?) RETURNING id",
     email, body.name, hash, body.locale,
   );
-  await createSession(row!.id);
-  return ok({ id: row!.id }, { status: 201 });
+  const token = await createSession(row!.id);
+  return ok({ id: row!.id, ...(token ? { token } : {}) }, { status: 201 });
 });

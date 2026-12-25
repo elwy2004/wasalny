@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AlertTriangle, CloudDownload, Flag, Heart, Share2 } from "lucide-react";
+import { AlarmClock, AlertTriangle, CloudDownload, Flag, Heart, Share2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ConfidenceChip } from "@/components/ConfidenceChip";
 import { JourneySteps } from "@/components/journey/JourneySteps";
@@ -13,11 +13,14 @@ import type { PlanResponse } from "@/components/journey/types";
 import { Map, type MapLine, type MapMarker } from "@/components/map";
 import { MODE_COLORS } from "@/components/ModeIcon";
 import { useApp } from "@/components/providers";
-import { api } from "@/lib/client/api";
+import { api, siteUrl } from "@/lib/client/api";
+import { isApp, scheduleReminder, shareText } from "@/lib/client/native";
+import { cairoMinuteNow } from "@/lib/offline/client";
+import { reminderTime } from "@/lib/trip/reminder";
 import { formatClock, formatDistance, formatJourneyFare, formatMinutes, formatNumber, parseClock } from "@/lib/client/format";
 import { useApiData, useMounted } from "@/lib/client/hooks";
 import type { LiveStatus } from "@/lib/live";
-import { decodePlace } from "@/lib/client/place-url";
+import { decodePlace, encodePlace } from "@/lib/client/place-url";
 import { getCurrentJourney, saveOffline, setCurrentJourney, type SavedJourney, type StopInfo } from "@/lib/client/storage";
 import type { RideLeg } from "@/lib/routing/types";
 
@@ -145,16 +148,8 @@ function JourneyContent() {
   const usesSurvey = journey.modes.some((m) => m === "bus" || m === "microbus");
 
   const share = async () => {
-    const url = window.location.href;
-    try {
-      if (navigator.share) await navigator.share({ title: "WASALNY", text: summary, url });
-      else {
-        await navigator.clipboard.writeText(`${summary}\n${url}`);
-        notify(t("shared"));
-      }
-    } catch {
-      // User dismissed the share sheet.
-    }
+    const query = new URLSearchParams({ from: encodePlace(from), to: encodePlace(to), id: journey.id });
+    if ((await shareText("WASALNY", summary, `${siteUrl()}/journey?${query}`)) === "copied") notify(t("shared"));
   };
 
   const saveFavorite = async () => {
@@ -165,6 +160,13 @@ function JourneyContent() {
   const keepOffline = () => {
     saveOffline({ from, to, journey, stops: entry.stops });
     notify(t("savedOffline"));
+  };
+
+  const remindAt = isApp() && journey.timing ? reminderTime(journey.timing.departMinute, cairoMinuteNow(), new Date()) : null;
+  const remind = async () => {
+    if (!remindAt) return;
+    const ok = await scheduleReminder(`leave-${journey.id}`, remindAt, t("remindTitle"), summary);
+    notify(ok ? t("remindSet") : t("remindDenied"));
   };
 
   const firstRide = journey.legs.find((l): l is RideLeg => l.kind === "ride");
@@ -222,6 +224,9 @@ function JourneyContent() {
         )}
 
         <TripBanner journey={journey} trip={trip} stopName={stopName} />
+        {remindAt && (
+          <button onClick={remind} className="btn-ghost mt-3 w-full"><AlarmClock size={16} />{t("remindMe")}</button>
+        )}
 
         <div className="mt-4 grid grid-cols-4 gap-2">
           <button onClick={share} className="btn-ghost flex-col gap-1 px-1 py-2.5 text-center text-[11px] leading-tight"><Share2 size={18} />{t("share")}</button>
@@ -245,7 +250,7 @@ function JourneyContent() {
       </section>
 
       {flash && (
-        <div role="status" className="fixed inset-x-0 bottom-24 z-[900] mx-auto w-fit rounded-full bg-ink px-4 py-2 text-sm text-white shadow-lg animate-rise">
+        <div role="status" className="fixed inset-x-0 bottom-[calc(6rem+var(--safe-bottom))] z-[900] mx-auto w-fit rounded-full bg-ink px-4 py-2 text-sm text-surface shadow-lg animate-rise">
           {flash}
         </div>
       )}

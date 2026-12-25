@@ -8,6 +8,7 @@ import { Map } from "@/components/map";
 import { ModeIcon } from "@/components/ModeIcon";
 import { useApp } from "@/components/providers";
 import { api } from "@/lib/client/api";
+import { getPosition, locationGranted } from "@/lib/client/native";
 import { formatDistance } from "@/lib/client/format";
 import { planUrl } from "@/lib/client/place-url";
 import type { Mode } from "@/lib/routing/types";
@@ -29,14 +30,15 @@ export default function NearbyPage() {
   const [selected, setSelected] = useState<string | null>(null);
 
   const locate = useCallback(() => {
-    navigator.geolocation?.getCurrentPosition((pos) => {
-      setCenter({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+    void getPosition().then((r) => {
+      if ("error" in r) return;
+      setCenter(r.position);
       setUsingGps(true);
     });
   }, []);
 
   useEffect(() => {
-    navigator.permissions?.query({ name: "geolocation" }).then((p) => p.state === "granted" && locate()).catch(() => undefined);
+    void locationGranted().then((ok) => ok && locate());
   }, [locate]);
 
   useEffect(() => {
@@ -61,7 +63,7 @@ export default function NearbyPage() {
             })),
           ]}
         />
-        <button onClick={locate} className="absolute bottom-4 end-4 z-[500] flex items-center gap-1.5 rounded-full bg-surface px-3 py-2 text-sm font-semibold text-primary shadow-lg">
+        <button onClick={locate} className="absolute bottom-6 end-4 z-[500] flex items-center gap-1.5 rounded-full bg-surface px-3 py-2 text-sm font-semibold text-primary shadow-lg">
           <Crosshair size={16} />{t("useLocation")}
         </button>
       </div>
@@ -71,7 +73,7 @@ export default function NearbyPage() {
         <div className="flex items-center gap-2">
           <span className="text-sm text-muted">{t("radius")}:</span>
           {RADII.map((r) => (
-            <button key={r} onClick={() => setRadius(r)} className={`rounded-full px-3 py-1 text-sm ${radius === r ? "bg-ink text-white" : "bg-surface ring-1 ring-line"}`}>
+            <button key={r} onClick={() => setRadius(r)} className={`rounded-full px-3 py-1 text-sm ${radius === r ? "bg-ink text-surface" : "bg-surface ring-1 ring-line"}`}>
               {formatDistance(r, locale)}
             </button>
           ))}
@@ -88,7 +90,7 @@ export default function NearbyPage() {
             <ul className="mt-3 space-y-2">
               {chosen.routes.map((r) => (
                 <li key={r.id}>
-                  <Link href={`/explore/route/${r.id}`} className="flex items-center gap-2 text-sm hover:underline">
+                  <Link href={`/explore/route?id=${encodeURIComponent(r.id)}`} className="flex items-center gap-2 text-sm hover:underline">
                     <ModeIcon mode={r.mode} color={r.color} boxed size={14} />
                     {pick(r.nameEn, r.nameAr)}
                   </Link>
@@ -110,10 +112,8 @@ export default function NearbyPage() {
                   <ModeIcon mode={s.routes[0]?.mode ?? "metro"} boxed size={16} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{pick(s.nameEn, s.nameAr)}</span>
-                    <span className="flex gap-1">
-                      {[...new Set(s.routes.map((r) => r.ref ?? r.mode))].map((ref) => (
-                        <span key={ref} className="text-[11px] text-muted">{ref}</span>
-                      ))}
+                    <span className="block truncate text-[11px] text-muted">
+                      {[...new Set(s.routes.map((r) => r.ref ?? r.mode))].join(" · ")}
                     </span>
                   </span>
                   <span className="text-xs text-muted">{formatDistance(s.meters, locale)}</span>

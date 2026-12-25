@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  /* Capacitor fills --safe-area-inset-* on Android; iOS and browsers use env(). */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --primary: #1769aa;
   --primary-light: #56b4e9;
   --bg: #ffffff;
@@ -50,6 +53,10 @@ body {
 }
 
 @layer components {
+  .safe-top {
+    padding-top: var(--safe-top);
+  }
+
   .card {
     @apply rounded-2xl bg-surface shadow-[0_1px_3px_rgba(20,33,46,0.08)] border border-line;
   }
@@ -88,6 +95,8 @@ body {
 
 /* Leaflet controls follow the document direction poorly; keep them LTR. */
 .leaflet-container { font-family: var(--font-sans); direction: ltr; }
+.leaflet-container .leaflet-control-attribution { font-size: 9px; color: var(--muted); background: color-mix(in srgb, var(--surface) 80%, transparent); }
+.leaflet-container .leaflet-control-attribution a { color: inherit; }
 
 /* Status tints are written for light backgrounds; in dark mode soften fills and lift text. */
 :root[data-theme="dark"] {
@@ -107,7 +116,5 @@ body {
   .text-slate-600 { color: var(--muted); }
   .ring-amber-200, .ring-orange-200, .ring-rose-200, .ring-rose-300, .ring-emerald-200 { --tw-ring-color: var(--line); }
 
-  /* Darken OpenStreetMap tiles without touching route lines or markers. */
-  .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9); }
   .leaflet-container { background: var(--bg); }
 }

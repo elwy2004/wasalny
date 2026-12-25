@@ -3,6 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DICTS, LOCALE_COOKIE, THEME_COOKIE, type DictKey, type Locale, type ThemeChoice } from "@/lib/i18n/dict";
 import { api } from "@/lib/client/api";
+import { isApp, startAppShell } from "@/lib/client/native";
+import { savePreference } from "@/lib/client/preferences";
+import { refreshRail } from "@/lib/offline/client";
 
 export interface ClientUser {
   id: number;
@@ -46,7 +49,7 @@ export function AppProviders({ initialLocale, initialTheme, children }: AppProvi
   const [theme, setThemeState] = useState<ThemeChoice>(initialTheme);
   const setTheme = useCallback((choice: ThemeChoice) => {
     setThemeState(choice);
-    document.cookie = `${THEME_COOKIE}=${choice}; path=/; max-age=31536000; samesite=lax`;
+    savePreference(THEME_COOKIE, choice);
     const root = document.documentElement;
     const dark = choice === "dark" || (choice === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
     root.setAttribute("data-theme-choice", choice);
@@ -55,7 +58,7 @@ export function AppProviders({ initialLocale, initialTheme, children }: AppProvi
 
   const setLocale = useCallback((l: Locale) => {
     setLocaleState(l);
-    document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
+    savePreference(LOCALE_COOKIE, l);
     document.documentElement.lang = l;
     document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
   }, []);
@@ -72,8 +75,14 @@ export function AppProviders({ initialLocale, initialTheme, children }: AppProvi
   }, [applyUser]);
 
   useEffect(() => {
-    if (!("serviceWorker" in navigator) || process.env.NODE_ENV !== "production") return;
+    if (isApp() || !("serviceWorker" in navigator) || process.env.NODE_ENV !== "production") return;
     navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
+    void refreshRail();
+    const shell = startAppShell();
+    return () => void shell.then((close) => close()).catch(() => undefined);
   }, []);
 
   const value = useMemo<AppContextValue>(

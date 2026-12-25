@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Bell, Database, ChevronLeft, ChevronRight, CloudDownload, Flag, Heart, History, Languages, LayoutDashboard, LogOut, MapPin, Moon, Sun, SunMoon, Trash2 } from "lucide-react";
+import { Bell, Database, ChevronLeft, ChevronRight, CloudDownload, Flag, Heart, History, Languages, LayoutDashboard, LifeBuoy, LogOut, MapPin, Moon, ScrollText, ShieldCheck, Sun, SunMoon, Trash2, UserX } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { PlaceInput } from "@/components/PlaceInput";
 import { useApp } from "@/components/providers";
 import { api } from "@/lib/client/api";
+import { isApp } from "@/lib/client/native";
+import { setToken } from "@/lib/client/session";
 import { useApiData } from "@/lib/client/hooks";
 import { planUrl } from "@/lib/client/place-url";
 import { setCurrentJourney, type SavedJourney } from "@/lib/client/storage";
@@ -63,6 +65,7 @@ export default function ProfilePage() {
   };
   const signOut = async () => {
     await api("/api/auth/logout", { method: "POST" });
+    await setToken(null);
     await refreshUser();
     router.push("/");
   };
@@ -176,8 +179,12 @@ export default function ProfilePage() {
           <Row icon={<CloudDownload size={18} />} label={t("offlineRoutes")} href="/saved" />
           <Row icon={<Flag size={18} />} label={t("reportProblem")} href="/report" />
           <Row icon={<Database size={18} />} label={t("dataSources")} href="/data" />
-          {user?.role === "admin" && <Row icon={<LayoutDashboard size={18} />} label={t("admin")} href="/admin" />}
+          <Row icon={<LifeBuoy size={18} />} label={t("help")} href="/help" />
+          <Row icon={<ShieldCheck size={18} />} label={t("privacy")} href="/privacy" />
+          <Row icon={<ScrollText size={18} />} label={t("terms")} href="/terms" />
+          {user?.role === "admin" && !isApp() && <Row icon={<LayoutDashboard size={18} />} label={t("admin")} href="/admin" />}
           {user && <Row icon={<LogOut size={18} />} label={t("signOut")} onClick={signOut} trailing={<span />} />}
+          {user && user.role !== "admin" && <Row icon={<UserX size={18} />} label={t("deleteAccount")} href="/delete-account" />}
         </section>
       </div>
     </AppShell>

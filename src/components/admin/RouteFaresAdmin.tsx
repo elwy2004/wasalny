@@ -100,7 +100,7 @@ export function RouteFaresAdmin() {
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
         {TYPES.map((t) => (
-          <button key={t} onClick={() => setType(t)} className={`rounded-full px-3 py-1 text-sm ${type === t ? "bg-ink text-white" : "bg-bg-soft"}`}>{t}</button>
+          <button key={t} onClick={() => setType(t)} className={`rounded-full px-3 py-1 text-sm ${type === t ? "bg-ink text-surface" : "bg-bg-soft"}`}>{t}</button>
         ))}
         <label className="ms-2 flex items-center gap-1.5 text-sm"><input type="checkbox" checked={onlyMissing} onChange={(e) => setOnlyMissing(e.target.checked)} />Missing fare only</label>
         <input className="input ms-auto w-56 py-1.5" placeholder="Search number or place…" value={q} onChange={(e) => setQ(e.target.value)} />

@@ -9,10 +9,10 @@ export interface PlaceResult {
   kind: "place" | "station" | "osm";
 }
 
-const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
-const NOMINATIM_TIMEOUT_MS = 4000;
-// Greater Cairo bounding box: west, north, east, south
-const CAIRO_VIEWBOX = "30.85,30.35,31.80,29.75";
+const PHOTON_URL = "https://photon.komoot.io/api/";
+const PHOTON_TIMEOUT_MS = 4000;
+// Greater Cairo bounding box: west, south, east, north
+const CAIRO_BBOX = "30.85,29.75,31.80,30.35";
 const LOCAL_LIMIT = 8;
 
 interface LocalRow { id: string | number; name_en: string; name_ar: string; lat: number; lng: number }
@@ -38,38 +38,39 @@ async function localSearch(q: string): Promise<PlaceResult[]> {
 }
 
 const osmCache = new Map<string, PlaceResult[]>();
+const OSM_CACHE_MAX = 2000;
 
-interface NominatimRow { place_id: number; display_name: string; lat: string; lon: string; namedetails?: Record<string, string> }
+interface PhotonProps { osm_type: string; osm_id: number; name?: string; street?: string; district?: string; city?: string; countrycode?: string }
+interface PhotonFeature { properties: PhotonProps; geometry: { coordinates: [number, number] } }
 
-async function nominatimSearch(q: string): Promise<PlaceResult[]> {
+/** Photon is OpenStreetMap search built for typeahead; Nominatim's public server forbids autocomplete. */
+async function photonSearch(q: string): Promise<PlaceResult[]> {
   const key = q.toLowerCase();
   const hit = osmCache.get(key);
   if (hit) return hit;
-  const url = new URL(NOMINATIM_URL);
-  url.search = new URLSearchParams({
-    q, format: "jsonv2", countrycodes: "eg", viewbox: CAIRO_VIEWBOX, bounded: "1", limit: "6", namedetails: "1",
-  }).toString();
-  const contact = process.env.NOMINATIM_CONTACT ? ` (${process.env.NOMINATIM_CONTACT})` : "";
+  const url = new URL(PHOTON_URL);
+  url.search = new URLSearchParams({ q, bbox: CAIRO_BBOX, lat: "30.0444", lon: "31.2357", limit: "6" }).toString();
   try {
     const res = await fetch(url, {
-      headers: { "User-Agent": `WASALNY/0.1${contact}`, "Accept-Language": "ar,en" },
-      signal: AbortSignal.timeout(NOMINATIM_TIMEOUT_MS),
+      headers: { "User-Agent": "WASALNY/1.0 (+https://wasalny-delta.vercel.app)" },
+      signal: AbortSignal.timeout(PHOTON_TIMEOUT_MS),
     });
-    if (!res.ok) throw new Error(`Nominatim HTTP ${res.status}`);
-    const rows = (await res.json()) as NominatimRow[];
-    const results = rows.map((r): PlaceResult => {
-      const short = r.display_name.split(",").slice(0, 2).join(",");
-      return {
-        id: `o${r.place_id}`,
-        nameEn: r.namedetails?.["name:en"] ?? short,
-        nameAr: r.namedetails?.["name:ar"] ?? r.namedetails?.name ?? short,
-        lat: Number(r.lat), lng: Number(r.lon), kind: "osm",
-      };
-    });
+    if (!res.ok) throw new Error(`Photon HTTP ${res.status}`);
+    const { features } = (await res.json()) as { features: PhotonFeature[] };
+    const results = features
+      .filter((f) => f.properties.countrycode === "EG" && (f.properties.name || f.properties.street))
+      .map((f): PlaceResult => {
+        const p = f.properties;
+        const name = p.name ?? p.street!;
+        const area = [p.district, p.city].find((a) => a && a !== name);
+        const label = area ? `${name}، ${area}` : name;
+        return { id: `o${p.osm_type}${p.osm_id}`, nameEn: label, nameAr: label, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0], kind: "osm" };
+      });
+    if (osmCache.size >= OSM_CACHE_MAX) osmCache.clear();
     osmCache.set(key, results);
     return results;
   } catch (err) {
-    console.warn("[wasalny] Nominatim lookup failed", err);
+    console.warn("[wasalny] place lookup failed", err);
     return [];
   }
 }
@@ -78,5 +79,5 @@ async function nominatimSearch(q: string): Promise<PlaceResult[]> {
 export async function searchPlaces(q: string): Promise<PlaceResult[]> {
   const local = await localSearch(q);
   if (local.length >= 4) return local;
-  return [...local, ...(await nominatimSearch(q))];
+  return [...local, ...(await photonSearch(q))];
 }

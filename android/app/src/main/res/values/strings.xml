@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WASALNY</string>
+    <string name="title_activity_main">WASALNY</string>
+    <string name="package_name">com.wasalny.transit</string>
+    <string name="custom_url_scheme">com.wasalny.transit</string>
+</resources>

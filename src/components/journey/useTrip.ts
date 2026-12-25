@@ -2,11 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Journey, LatLng } from "@/lib/routing/types";
+import { alertRider, askToNotify, keepAwake, watchPosition } from "@/lib/client/native";
 import type { StopInfo } from "@/lib/client/storage";
 import { advance, buildCheckpoints, describe, type TripStatus } from "@/lib/trip/progress";
-
-const GEO_OPTIONS: PositionOptions = { enableHighAccuracy: true, maximumAge: 5_000, timeout: 20_000 };
-const ALERT_VIBRATION = [250, 120, 250, 120, 400];
 
 export interface TripControls {
   active: boolean;
@@ -37,8 +35,8 @@ export function useTrip(journey: Journey | null, stops: Record<string, StopInfo>
   const [next, setNext] = useState(0);
   const [position, setPosition] = useState<LatLng | null>(null);
   const [error, setError] = useState<TripControls["error"]>(null);
-  const watchId = useRef<number | null>(null);
-  const wakeLock = useRef<{ release: () => Promise<void> } | null>(null);
+  // Undo functions for the running trip (GPS watch, screen lock), set as each one starts.
+  const running = useRef<{ stopped: boolean; undo: (() => void)[] } | null>(null);
   const alerted = useRef<Set<string>>(new Set());
 
   const status = journey && active ? describe({ next }, checkpoints, journey.legs) : null;
@@ -46,14 +44,7 @@ export function useTrip(journey: Journey | null, stops: Record<string, StopInfo>
   const notify = useCallback((key: string, body: string) => {
     if (alerted.current.has(key)) return;
     alerted.current.add(key);
-    navigator.vibrate?.(ALERT_VIBRATION);
-    if ("Notification" in window && Notification.permission === "granted") {
-      try {
-        new Notification("WASALNY", { body, tag: key });
-      } catch {
-        // Some mobile browsers only allow notifications from a service worker; vibration still fired.
-      }
-    }
+    void alertRider(key, body);
   }, []);
 
   // Fire alerts when the status crosses a threshold (side effects only, no state updates).
@@ -64,34 +55,36 @@ export function useTrip(journey: Journey | null, stops: Record<string, StopInfo>
   }, [status, notify, messages, stopName]);
 
   const stop = useCallback(() => {
-    if (watchId.current !== null) navigator.geolocation.clearWatch(watchId.current);
-    watchId.current = null;
-    void wakeLock.current?.release().catch(() => undefined);
-    wakeLock.current = null;
+    if (running.current) {
+      running.current.stopped = true;
+      running.current.undo.forEach((undo) => undo());
+      running.current = null;
+    }
     setActive(false);
   }, []);
 
   const start = useCallback(() => {
-    if (!navigator.geolocation) return setError("unavailable");
+    const trip = { stopped: false, undo: [] as (() => void)[] };
+    running.current = trip;
+    // Both start asynchronously; if the rider stops first, undo straight away.
+    const track = (undo: () => void) => (trip.stopped ? undo() : void trip.undo.push(undo));
     setError(null);
     setNext(0);
     alerted.current = new Set();
     setActive(true);
-    if ("Notification" in window && Notification.permission === "default") void Notification.requestPermission().catch(() => undefined);
-    const nav = navigator as Navigator & { wakeLock?: { request: (type: "screen") => Promise<{ release: () => Promise<void> }> } };
-    nav.wakeLock?.request("screen").then((lock) => (wakeLock.current = lock)).catch(() => undefined);
-    watchId.current = navigator.geolocation.watchPosition(
-      (pos) => {
-        const here = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    void askToNotify();
+    void keepAwake().then(track);
+    void watchPosition(
+      (here) => {
         setPosition(here);
         setNext((n) => advance({ next: n }, checkpoints, here).next);
       },
       (err) => {
-        setError(err.code === err.PERMISSION_DENIED ? "denied" : "unavailable");
-        stop();
+        setError(err);
+        // A lost signal (tunnels) comes back by itself; only a refusal ends the trip.
+        if (err === "denied") stop();
       },
-      GEO_OPTIONS,
-    );
+    ).then(track);
   }, [checkpoints, stop]);
 
   useEffect(() => stop, [stop]);

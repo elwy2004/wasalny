@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Crosshair, Landmark, MapPin, TrainFront, X } from "lucide-react";
 import { api } from "@/lib/client/api";
+import { getPosition } from "@/lib/client/native";
 import type { Place } from "@/lib/routing/types";
 import { useApp } from "./providers";
 
@@ -26,7 +27,6 @@ interface PlaceInputProps {
 
 const DEBOUNCE_MS = 250;
 const MIN_QUERY = 2;
-const GEO_TIMEOUT_MS = 10_000;
 const KIND_ICON = { place: Landmark, station: TrainFront, osm: MapPin };
 
 export function PlaceInput({ label, placeholder, value, onChange, dotColor, allowMyLocation }: PlaceInputProps) {
@@ -67,18 +67,14 @@ export function PlaceInput({ label, placeholder, value, onChange, dotColor, allo
   };
 
   const locate = () => {
-    if (!navigator.geolocation) return setStatus("denied");
     setStatus("locating");
     setOpen(false);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setStatus("");
-        typed.current = false;
-        onChange({ lat: pos.coords.latitude, lng: pos.coords.longitude, name: t("myLocation") });
-      },
-      () => setStatus("denied"),
-      { enableHighAccuracy: true, timeout: GEO_TIMEOUT_MS },
-    );
+    void getPosition().then((r) => {
+      if ("error" in r) return setStatus("denied");
+      setStatus("");
+      typed.current = false;
+      onChange({ ...r.position, name: t("myLocation") });
+    });
   };
 
   const clear = () => {
