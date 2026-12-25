@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { LogoMark } from "@/components/Logo";
 import { useApp } from "@/components/providers";
 import { api } from "@/lib/client/api";
+import { setToken } from "@/lib/client/session";
 
 export default function LoginPage() {
   const { t, locale, refreshUser } = useApp();
@@ -20,12 +22,14 @@ export default function LoginPage() {
     setBusy(true);
     setError(null);
     const res = mode === "signIn"
-      ? await api("/api/auth/login", { method: "POST", json: { email: form.email, password: form.password } })
-      : await api("/api/auth/register", { method: "POST", json: { ...form, locale } });
+      ? await api<{ token?: string }>("/api/auth/login", { method: "POST", json: { email: form.email, password: form.password } })
+      : await api<{ token?: string }>("/api/auth/register", { method: "POST", json: { ...form, locale } });
     setBusy(false);
     if (!res.success) return setError(res.error ?? t("error"));
+    if (res.data?.token) await setToken(res.data.token);
     await refreshUser();
-    router.push("/profile");
+    // Only our own delete-account page asks to come back; never follow an arbitrary address.
+    router.push(new URLSearchParams(window.location.search).get("next") === "/delete-account" ? "/delete-account" : "/profile");
   };
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -41,6 +45,11 @@ export default function LoginPage() {
         <label className="block text-sm font-medium">{t("password")}<input className="input mt-1" type="password" required minLength={mode === "signUp" ? 8 : 1} value={form.password} onChange={set("password")} autoComplete={mode === "signUp" ? "new-password" : "current-password"} dir="ltr" /></label>
         {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
         <button className="btn-primary w-full" disabled={busy}>{t(mode)}</button>
+        {mode === "signUp" && (
+          <p className="text-center text-xs leading-relaxed text-muted">
+            {t("agreeTo")} <Link href="/terms" className="text-primary underline">{t("terms")}</Link> {t("and")} <Link href="/privacy" className="text-primary underline">{t("privacy")}</Link>
+          </p>
+        )}
         <p className="pt-2 text-center text-sm text-muted">
           {mode === "signIn" ? t("noAccount") : t("haveAccount")}{" "}
           <button type="button" onClick={() => setMode(mode === "signIn" ? "signUp" : "signIn")} className="font-semibold text-primary">

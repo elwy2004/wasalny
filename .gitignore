@@ -64,3 +64,7 @@ out/
 *.tar
 *.tar.gz
 .next/dev/cache/turbopack/v16.4.4-b175f52b/00000350.sst
+
+# mobile app builds
+/.mobile/
+/dist-mobile/

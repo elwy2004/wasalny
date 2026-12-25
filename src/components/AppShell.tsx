@@ -31,7 +31,8 @@ export function AppShell({ title, back, actions, children, hideNav }: AppShellPr
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col bg-bg-soft">
       {title && (
-        <header className="sticky top-0 z-[500] flex items-center gap-2 border-b border-line bg-surface/95 px-4 py-3 backdrop-blur">
+        <header className="safe-top sticky top-0 z-[500] border-b border-line bg-surface/95 backdrop-blur">
+          <div className="flex items-center gap-2 px-4 py-3">
           {back && (
             <button aria-label={t("back")} onClick={() => router.back()} className="-ms-1 rounded-full p-1.5 hover:bg-bg-soft">
               <BackIcon size={20} />
@@ -39,11 +40,12 @@ export function AppShell({ title, back, actions, children, hideNav }: AppShellPr
           )}
           <h1 className="flex-1 truncate text-lg font-bold">{title}</h1>
           {actions}
+          </div>
         </header>
       )}
-      <main className={`flex-1 ${hideNav ? "" : "pb-24"}`}>{children}</main>
+      <main className={`flex-1 ${hideNav ? "" : "pb-[calc(6rem+var(--safe-bottom))]"}`}>{children}</main>
       {!hideNav && (
-        <nav className="fixed inset-x-0 bottom-0 z-[600] mx-auto max-w-xl border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+        <nav className="fixed inset-x-0 bottom-0 z-[600] mx-auto max-w-xl border-t border-line bg-surface/95 pb-[var(--safe-bottom)] backdrop-blur">
           <ul className="grid grid-cols-4">
             {NAV.map(({ href, key, Icon }) => {
               const active = href === "/" ? pathname === "/" : pathname.startsWith(href);

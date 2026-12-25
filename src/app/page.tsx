@@ -7,11 +7,13 @@ import { AlertsPanel } from "@/components/AlertsPanel";
 import { AppShell } from "@/components/AppShell";
 import { LogoMark, Wordmark } from "@/components/Logo";
 import { ModeIcon } from "@/components/ModeIcon";
+import { Onboarding } from "@/components/Onboarding";
 import { PopularPlaces } from "@/components/PopularPlaces";
 import { SearchCard } from "@/components/SearchCard";
 import { Splash } from "@/components/Splash";
 import { useApp } from "@/components/providers";
 import { api } from "@/lib/client/api";
+import { getPosition, locationGranted } from "@/lib/client/native";
 import { formatDistance } from "@/lib/client/format";
 import { planUrl } from "@/lib/client/place-url";
 import { useApiData, useMounted } from "@/lib/client/hooks";
@@ -50,17 +52,18 @@ function useNearbyStops() {
   const [stops, setStops] = useState<NearbyStop[] | null>(null);
   const [here, setHere] = useState<Place | null>(null);
 
-  const load = () =>
-    navigator.geolocation?.getCurrentPosition(async (pos) => {
-      const { latitude: lat, longitude: lng } = pos.coords;
-      setHere({ lat, lng, name: "" });
-      const res = await api<NearbyStop[]>(`/api/nearby?lat=${lat}&lng=${lng}&radius=${NEARBY_RADIUS_M}`);
-      setStops(res.data ?? []);
-    });
+  const load = async () => {
+    const found = await getPosition();
+    if ("error" in found) return;
+    const { lat, lng } = found.position;
+    setHere({ lat, lng, name: "" });
+    const res = await api<NearbyStop[]>(`/api/nearby?lat=${lat}&lng=${lng}&radius=${NEARBY_RADIUS_M}`);
+    setStops(res.data ?? []);
+  };
 
   useEffect(() => {
     // Only auto-load when permission was granted before; never prompt on page load.
-    navigator.permissions?.query({ name: "geolocation" }).then((p) => p.state === "granted" && load()).catch(() => undefined);
+    void locationGranted().then((ok) => (ok ? load() : undefined));
   }, []);
 
   return { stops, here, load };
@@ -78,12 +81,13 @@ export default function HomePage() {
   return (
     <AppShell>
       <Splash />
-      <section className="relative overflow-hidden bg-primary px-5 pb-20 pt-6 text-white">
+      <Onboarding />
+      <section className="relative overflow-hidden safe-top bg-primary px-5 pb-20 text-white">
         <svg className="pointer-events-none absolute -end-10 -top-6 opacity-20" width="260" height="200" viewBox="0 0 260 200" aria-hidden>
           <path d="M10 190 C60 120, 120 160, 150 90 S230 40, 250 10" fill="none" stroke="#56B4E9" strokeWidth="10" strokeLinecap="round" />
           <path d="M0 140 C70 100, 110 120, 170 60" fill="none" stroke="#FF9F43" strokeWidth="6" strokeLinecap="round" strokeDasharray="2 14" />
         </svg>
-        <div className="relative flex items-center justify-between">
+        <div className="relative flex items-center justify-between pt-6">
           <div className="flex items-center gap-2.5">
             <LogoMark size={36} />
             <Wordmark locale={locale} />

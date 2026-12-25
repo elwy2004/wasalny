@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { jwtVerify, SignJWT } from "jose";
 import { getDb } from "@/lib/db";
 import { HttpError } from "./api";
@@ -21,13 +21,18 @@ function secret(): Uint8Array {
   return new TextEncoder().encode(value);
 }
 
-export async function createSession(userId: number): Promise<void> {
+/** Sent by the store apps, which keep the token themselves instead of using a cookie. */
+export const APP_CLIENT_HEADER = "x-wasalny-client";
+
+/** Signs the rider in. Browsers get an httpOnly cookie; the store apps get the token to return to them. */
+export async function createSession(userId: number): Promise<string | null> {
   const token = await new SignJWT({})
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(String(userId))
     .setIssuedAt()
     .setExpirationTime(`${SESSION_DAYS}d`)
     .sign(secret());
+  if ((await headers()).get(APP_CLIENT_HEADER) === "app") return token;
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
@@ -35,6 +40,7 @@ export async function createSession(userId: number): Promise<void> {
     path: "/",
     maxAge: SESSION_DAYS * 24 * 3600,
   });
+  return null;
 }
 
 export async function clearSession(): Promise<void> {
@@ -51,7 +57,8 @@ interface UserRow {
 }
 
 export async function getSessionUser(): Promise<SessionUser | null> {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const bearer = (await headers()).get("authorization")?.match(/^Bearer (.+)$/)?.[1];
+  const token = bearer ?? (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, secret());

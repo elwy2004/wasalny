@@ -43,7 +43,8 @@ export default function DataSourcesPage() {
             </li>
           ))}
         </ul>
-        <p className="text-xs text-muted">{t("dataLicences")}</p>
+        <p className="text-xs leading-relaxed text-muted">{t("dataLicences")}</p>
+        <p className="text-xs leading-relaxed text-muted">{t("independent")}</p>
       </div>
     </AppShell>
   );

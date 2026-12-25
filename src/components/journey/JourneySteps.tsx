@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Accessibility, ChevronDown, Clock, Footprints, Ticket, Users } from "lucide-react";
+import { Accessibility, ChevronDown, Clock, Footprints, MessageSquareText, Ticket, Users } from "lucide-react";
 import type { JourneyTiming, Leg, LegTiming, Place, RideLeg, ServiceWarning, WalkLeg } from "@/lib/routing/types";
 import type { StopInfo } from "@/lib/client/storage";
 import { formatClock, formatDistance, formatFare, formatMinutes, formatNumber } from "@/lib/client/format";
 import type { LiveStatus } from "@/lib/live";
 import { ConfidenceChip } from "../ConfidenceChip";
+import { DriverCard } from "./DriverCard";
 import { LiveLine } from "./LiveLine";
 import { ModeIcon, MODE_COLORS } from "../ModeIcon";
 import { useApp } from "../providers";
@@ -74,6 +75,7 @@ function RideStep({ leg, stops, timing, live, onLiveReported }: RideStepProps) {
   const { t, locale, pick } = useApp();
   const stopName = useStopName(stops);
   const [expanded, setExpanded] = useState(false);
+  const [showCard, setShowCard] = useState(false);
   const first = leg.stopIds[0];
   const last = leg.stopIds[leg.stopIds.length - 1];
   const middle = leg.stopIds.slice(1, -1);
@@ -131,6 +133,10 @@ function RideStep({ leg, stops, timing, live, onLiveReported }: RideStepProps) {
         <p className="flex items-center gap-1"><Accessibility size={13} />{t("wheelchairUnknown")}</p>
         {leg.operatingHours && <p className="flex items-center gap-1"><Clock size={13} />{t("hours")}: {leg.operatingHours} ({t("estimated")})</p>}
       </div>
+      {leg.mode !== "metro" && leg.mode !== "monorail" && (
+        <button type="button" onClick={() => setShowCard(true)} className="btn-ghost mt-2.5 w-full"><MessageSquareText size={16} />{t("showDriver")}</button>
+      )}
+      {showCard && <DriverCard leg={leg} stops={stops} onClose={() => setShowCard(false)} />}
       {live && onLiveReported && <LiveLine routeId={leg.routeId} statuses={live} onReported={onLiveReported} />}
     </div>
   );

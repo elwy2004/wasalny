@@ -47,7 +47,7 @@ export function ReportsAdmin() {
       <p className="mb-3 text-xs text-muted">Accepting marks a submission as reviewed. Apply the change itself in Routes, Stations or Fares, setting verification to &quot;community&quot; or &quot;verified&quot;.</p>
       <div className="mb-3 flex gap-2">
         {STATUSES.map((s) => (
-          <button key={s} onClick={() => setStatus(s)} className={`rounded-full px-3 py-1 text-sm ${status === s ? "bg-ink text-white" : "bg-bg-soft"}`}>{s}</button>
+          <button key={s} onClick={() => setStatus(s)} className={`rounded-full px-3 py-1 text-sm ${status === s ? "bg-ink text-surface" : "bg-bg-soft"}`}>{s}</button>
         ))}
       </div>
       {rows.length === 0 && <p className="text-sm text-muted">Nothing here.</p>}

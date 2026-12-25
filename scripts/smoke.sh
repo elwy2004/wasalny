@@ -53,6 +53,16 @@ check "metro fare not editable per route" '"shared fare group"' "$(post /api/adm
 check "admin freshness" '"probedAt"' "$(curl -s -b "$JAR" "$BASE/api/admin/freshness")"
 check "validation" 'nameEn' "$(post /api/admin/routes '{"type":"microbus","nameEn":"x","stops":[]}' -b "$JAR")"
 check "report" '"success":true' "$(post /api/reports '{"kind":"other","message":"Smoke test report, safe to reject"}')"
+check "offline metro data" '"fares"' "$(curl -s "$BASE/api/offline/rail")"
+check "privacy page" 'html' "$(curl -s "$BASE/privacy")"
+check "app may call the API" 'access-control-allow-origin: https://localhost' "$(curl -s -D- -o /dev/null -H 'Origin: https://localhost' "$BASE/api/data-sources" | tr 'A-Z' 'a-z')"
+check "other sites may not" 'none' "$(curl -s -D- -o /dev/null -H 'Origin: https://evil.test' "$BASE/api/data-sources" | grep -i access-control || echo none)"
+APPUSER=$(printf '{"name":"Smoke App","email":"app-%s@wasalny.test","password":"smoke-pass-123"}' "$(date +%s)")
+TOKEN=$(post /api/auth/register "$APPUSER" -H 'x-wasalny-client: app' | sed -n 's/.*"token":"\([^"]*\)".*/\1/p')
+check "app sign-in by token" 'Smoke App' "$(curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/auth/me")"
+check "delete needs password" 'Wrong password' "$(curl -s -X DELETE "$BASE/api/auth/me" -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' -d '{"password":"nope"}')"
+check "delete account" '"success":true' "$(curl -s -X DELETE "$BASE/api/auth/me" -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' -d '{"password":"smoke-pass-123"}')"
+check "deleted account is gone" '"data":null' "$(curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/auth/me")"
 EMAIL="smoke-$(date +%s)@wasalny.test"
 REGISTER=$(printf '{"name":"Smoke Rider","email":"%s","password":"smoke-pass-123"}' "$EMAIL")
 check "register" '"success":true' "$(post /api/auth/register "$REGISTER" -c "$RJAR")"

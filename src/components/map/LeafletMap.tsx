@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
+import { CircleMarker, MapContainer, Polyline, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import type { LatLngBoundsExpression } from "leaflet";
+import { BaseMap } from "./BaseMap";
 
 export interface MapLine {
   id: string;
@@ -85,10 +86,7 @@ export default function LeafletMap({ lines = [], markers = [], center, zoom = 13
   const all = [...lines.flatMap((l) => l.points), ...markers.map((m) => [m.lat, m.lng] as [number, number])];
   return (
     <MapContainer center={center ?? CAIRO} zoom={zoom} className={className} scrollWheelZoom={Boolean(onMapClick)} preferCanvas>
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
+      <BaseMap />
       {lines.map((l) => (
         <Polyline
           key={l.id}

@@ -12,6 +12,6 @@ export const POST = handle(async (req: Request) => {
   const db = await getDb();
   const row = await db.get<{ id: number; password_hash: string }>("SELECT id, password_hash FROM users WHERE email = ?", body.email.toLowerCase());
   if (!row || !(await bcrypt.compare(body.password, row.password_hash))) return fail("Wrong email or password", 401);
-  await createSession(row.id);
-  return ok({ id: row.id });
+  const token = await createSession(row.id);
+  return ok({ id: row.id, ...(token ? { token } : {}) });
 });

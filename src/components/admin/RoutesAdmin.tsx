@@ -69,7 +69,7 @@ export function RoutesAdmin() {
       <input className="input mb-3" placeholder="Search by number, name or id…" value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="mb-3 flex flex-wrap gap-2">
         {types.map((t) => (
-          <button key={t} onClick={() => setFilter(t)} className={`rounded-full px-3 py-1 text-sm ${filter === t ? "bg-ink text-white" : "bg-bg-soft"}`}>{t}</button>
+          <button key={t} onClick={() => setFilter(t)} className={`rounded-full px-3 py-1 text-sm ${filter === t ? "bg-ink text-surface" : "bg-bg-soft"}`}>{t}</button>
         ))}
       </div>
       <div className="overflow-x-auto">

@@ -14,4 +14,6 @@ export interface PlanResponse {
   journeys: Journey[];
   stops: Record<string, StopInfo>;
   alerts: Alert[];
+  /** Set when the answer came from the metro data on the device, with the date it was saved. */
+  offlineSince?: string;
 }

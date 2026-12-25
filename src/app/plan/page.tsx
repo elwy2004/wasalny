@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AlertTriangle, Clock3, SlidersHorizontal, Wallet } from "lucide-react";
+import { AlertTriangle, Clock3, CloudOff, SlidersHorizontal, Wallet } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ModeIcon } from "@/components/ModeIcon";
 import { SearchCard } from "@/components/SearchCard";
@@ -10,6 +10,7 @@ import { JourneyCard } from "@/components/journey/JourneyCard";
 import type { PlanResponse } from "@/components/journey/types";
 import { useApp } from "@/components/providers";
 import { api } from "@/lib/client/api";
+import { getPosition } from "@/lib/client/native";
 import { parseClock } from "@/lib/client/format";
 import { decodePlace, encodePlace } from "@/lib/client/place-url";
 import { setCurrentJourney } from "@/lib/client/storage";
@@ -39,10 +40,8 @@ function usePlaceParams() {
   const from = locate ? located : fromParam;
 
   useEffect(() => {
-    if (!locate || !navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition((pos) =>
-      setLocated({ lat: pos.coords.latitude, lng: pos.coords.longitude, name: t("myLocation") }),
-    );
+    if (!locate) return;
+    void getPosition().then((r) => "position" in r && setLocated({ ...r.position, name: t("myLocation") }));
   }, [locate, t]);
 
   return { from, to, params };
@@ -147,7 +146,7 @@ function PlanContent() {
             <button
               key={s}
               onClick={() => setSort(s)}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition ${sort === s ? "bg-ink text-white" : "bg-surface text-ink ring-1 ring-line"}`}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition ${sort === s ? "bg-ink text-surface" : "bg-surface text-ink ring-1 ring-line"}`}
             >
               {t(s)}
             </button>
@@ -190,6 +189,12 @@ function PlanContent() {
               <p key={a.id} className="font-medium">⚠ {pick(a.title_en, a.title_ar)}</p>
             ))}
           </div>
+        )}
+        {data?.offlineSince && (
+          <p className="flex gap-2 rounded-xl bg-sky-50 p-3 text-xs leading-relaxed text-sky-800">
+            <CloudOff size={16} className="shrink-0" />
+            {t("offlinePlan")}
+          </p>
         )}
         {usesSurvey && (
           <p className="flex gap-2 rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-900 ring-1 ring-amber-200">

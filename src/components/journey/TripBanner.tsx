@@ -48,7 +48,7 @@ export function TripBanner({ journey, trip, stopName }: BannerProps) {
     <div
       role="status"
       aria-live="assertive"
-      className={`fixed inset-x-0 bottom-[68px] z-[800] mx-auto flex max-w-xl items-center gap-3 px-4 py-3 text-white shadow-[0_-4px_16px_rgba(0,0,0,0.15)] ${urgent ? "animate-pulse bg-accent" : s?.done ? "bg-emerald-600" : "bg-primary"}`}
+      className={`fixed inset-x-0 bottom-[calc(68px+var(--safe-bottom))] z-[800] mx-auto flex max-w-xl items-center gap-3 px-4 py-3 text-white shadow-[0_-4px_16px_rgba(0,0,0,0.15)] ${urgent ? "animate-pulse bg-accent" : s?.done ? "bg-emerald-600" : "bg-primary"}`}
     >
       {urgent ? <BellRing size={22} className="shrink-0" /> : s?.done ? <Flag size={22} className="shrink-0" /> : <Navigation size={22} className="shrink-0" />}
       <p className="flex-1 text-sm font-semibold leading-snug">{line}</p>
